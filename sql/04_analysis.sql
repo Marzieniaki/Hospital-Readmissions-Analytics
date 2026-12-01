@@ -89,3 +89,31 @@ FROM (
     ON f.discharge_disposition_id = d.discharge_disposition_id
   GROUP BY t.admission_type_label, d.discharge_label
 );
+
+-- Business question 4:
+-- Are patients getting their A1C tested, and does testing vary by age group or admission type?
+-- a1c_result = 'None' means the test was not done. Any other value means it was done.
+
+-- Query 4a: A1C testing rate by age group and admission type
+SELECT
+  f.age_group,
+  t.admission_type_label,
+  COUNT(*) AS total_visits,
+  SUM(CASE WHEN f.a1c_result <> 'None' THEN 1 ELSE 0 END) AS a1c_tested_visits,
+  ROUND(100.0 * SUM(CASE WHEN f.a1c_result <> 'None' THEN 1 ELSE 0 END) / COUNT(*), 2) AS a1c_tested_rate_pct
+FROM fact_visits f
+JOIN dim_admission_type t
+  ON f.admission_type_id = t.admission_type_id
+GROUP BY f.age_group, t.admission_type_label
+ORDER BY f.age_group, total_visits DESC;
+
+-- Query 4b: check that every visit is counted once
+-- Expected result: 101766
+SELECT SUM(total_visits) AS visits_in_groups
+FROM (
+  SELECT COUNT(*) AS total_visits
+  FROM fact_visits f
+  JOIN dim_admission_type t
+    ON f.admission_type_id = t.admission_type_id
+  GROUP BY f.age_group, t.admission_type_label
+);
