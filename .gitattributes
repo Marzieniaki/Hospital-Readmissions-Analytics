@@ -1,0 +1,8 @@
+# Count SQL as a language in GitHub's language bar
+*.sql linguist-language=SQL
+# Results and data are generated output, not source code
+results/*.csv linguist-generated=true
+data/** linguist-vendored=true
+# Written documentation should not count toward language stats
+docs/*.md linguist-documentation=true
+README.md linguist-documentation=true

@@ -2,7 +2,7 @@
 
 A SQL analysis of 30-day hospital readmissions for diabetic patients. The project cleans a 101,766-visit dataset, builds a star schema in SQLite, answers four business questions with SQL, and presents the results in a dashboard.
 
-**Status:** Complete for SQL analysis and dashboard (Python-generated charts). A Power BI or Tableau version is a possible next step.
+**Status:** Complete. SQL analysis, results, and a summary dashboard are finished. An interactive Power BI or Tableau dashboard is planned as a next step.
 
 ## Key results
 
@@ -81,6 +81,16 @@ The dashboard shows four charts: readmission rate by age (Q1), changed vs unchan
 - **Checks:** every analysis query is checked against the total of 101,766 visits, and the readmitted totals are checked against 11,357.
 - **Definitions:** see `docs/data_dictionary.md` for all 50 columns.
 
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Languages | SQL (SQLite dialect), Python 3 |
+| Database | SQLite, DB Browser for SQLite |
+| Visualization | matplotlib |
+| Version control | Git, GitHub |
+| Documentation | Markdown |
+
 ## Skills demonstrated
 
 - **SQL (SQLite):** star schema design, primary and foreign keys, `JOIN`, `LEFT JOIN`, `GROUP BY`, conditional aggregation with `CASE WHEN`, `NULLIF` for safe division, `ROUND`, `TRIM`, and table creation and loading.
@@ -100,4 +110,4 @@ The dashboard shows four charts: readmission rate by age (Q1), changed vs unchan
 
 ## Author
 
-Marzieh. Built as a portfolio project for data analyst and data engineering roles.
+Marzieh. This project was built as a portfolio piece for data analyst and data engineering roles. Questions and feedback are welcome.
