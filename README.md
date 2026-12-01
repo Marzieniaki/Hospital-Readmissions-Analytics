@@ -1,113 +1,95 @@
 # Hospital Readmissions Analytics
 
-A SQL analysis of 30-day hospital readmissions for diabetic patients. The project cleans a 101,766-visit dataset, builds a star schema in SQLite, answers four business questions with SQL, and presents the results in a dashboard.
+A SQL star-schema analysis of 30-day hospital readmissions for 101,766 inpatient visits of patients with diabetes. The project cleans the UCI dataset, loads it into a SQLite star schema, answers four business questions with SQL, and summarizes the results in a dashboard.
 
-**Status:** Complete. SQL analysis, results, and a summary dashboard are finished. An interactive Power BI or Tableau dashboard is planned as a next step.
+**About:** SQL and SQLite analysis of 30-day readmissions, with documented cleaning, a star schema, and a Python-generated dashboard. Dataset: UCI Diabetes 130-US hospitals, 1999–2008.
 
-## Key results
+[Results](docs/results_q1.md) · [Final summary](docs/final_summary.md) · [Schema](docs/schema.md) · [Data dictionary](docs/data_dictionary.md) · [Cleaning log](docs/cleaning_log.md) · [Analysis SQL](sql/04_analysis.sql)
 
-| Question | Finding |
-|---|---|
-| Q1: 30-day readmission rate by age and admission type | 11.16% overall. Highest for ages 20–30 (14.2%). Emergency and Urgent admissions are higher than Elective in most groups. |
-| Q2: Does a medicine change relate to readmission? | Changed-medicine visits: 11.82%. Unchanged: 10.59%. Higher in 20 of 24 large age and admission groups. Association only. |
-| Q3: Length of stay, labs, and medicines | Average stay 4.4 days. Discharged home: 3.7 days. Transferred to a skilled nursing facility: 5.8 days. |
-| Q4: A1C testing | 16.7% of visits had an A1C test. Highest for ages 20–30 (27.0%), lowest for ages 90–100 (11.5%). |
-
-Full write-ups: `docs/results_q1.md` to `docs/results_q4.md`. Final summary: `docs/final_summary.md`.
+![Dashboard summary](dashboard/dashboard_summary.png)
 
 ## Business questions
 
-1. **What is the 30-day readmission rate, and how does it vary by age group and admission type?**
-   30-day readmission = `readmitted = '<30'`. The denominator is all visits.
-2. **Do patients whose diabetes medicine was changed during the stay have a different readmission rate?**
-   Medicine change = `change_flag = 'Ch'`.
-3. **How long do patients stay, and how many labs and medicines do they receive, by admission type and discharge destination?**
-4. **Are patients getting their A1C tested, and does testing vary by age group or admission type?**
-   Tested = `a1c_result <> 'None'`.
+1. **Readmission rate by age group and admission type.** A visit counts as readmitted when `readmitted = '<30'`. The denominator is all visits in the group.
+2. **Medicine change and readmission.** A medicine change is `change_flag = 'Ch'`. Readmission rates are compared for changed and unchanged visits, overall and within each age group and admission type.
+3. **Length of stay, labs, and medicines.** Averages of `time_in_hospital`, `num_lab_procedures`, and `num_medications` by admission type and discharge destination.
+4. **A1C testing.** A visit counts as tested when `a1c_result <> 'None'`, by age group and admission type.
+
+## Key results
+
+| Question | Result |
+|---|---|
+| 1. Readmission rate | 11.16% overall (11,357 of 101,766). Highest for ages 20–30 at 14.2%. |
+| 2. Medicine change | 11.82% for changed visits vs 10.59% for unchanged. Changed visits are higher in 20 of 24 large groups. |
+| 3. Length of stay | 4.4 days on average. 3.7 days when discharged home, 5.8 days when transferred to a skilled nursing facility. |
+| 4. A1C testing | 16.7% of visits. Highest for ages 20–30 (27.0%), lowest for ages 90–100 (11.5%). |
+
+Each question has a write-up in `docs/`: [Q1](docs/results_q1.md), [Q2](docs/results_q2.md), [Q3](docs/results_q3.md), [Q4](docs/results_q4.md). The saved query outputs are in `results/`.
+
+## How the project is built
+
+The raw visit table is loaded unchanged, then cleaned into `diabetic_clean`. Coded missing values (`?`) are labelled "Unknown" rather than dropped, so all 101,766 visits stay in every analysis. Admission, discharge, and source codes are mapped to readable labels using the three lookup files in `data/processed/`.
+
+The cleaned data is loaded into a star schema in `sql/03_load.sql`. The central table, `fact_visits`, holds one row per visit and links to dimension tables for patient, admission type, admission source, discharge, and specialty. The grain and column placement are described in [`docs/schema.md`](docs/schema.md).
+
+Each analysis query in `sql/04_analysis.sql` is paired with a total check, which must return 101,766. Readmitted visits are checked against 11,357.
+
+## Quick start
+
+Requirements: DB Browser for SQLite (https://sqlitebrowser.org). For the dashboard only, Python 3 with `matplotlib`.
+
+1. **Import the CSV files** in DB Browser (File → Import → Table from CSV file), with **Column names in first line** ticked:
+   - `data/raw/diabetic_data.csv` → `diabetic_data`
+   - `data/processed/map_admission_type.csv` → `map_admission_type`
+   - `data/processed/map_discharge.csv` → `map_discharge`
+   - `data/processed/map_source.csv` → `map_source`
+2. **Build the cleaned table.** In Execute SQL, run `sql/02_clean.sql`.
+3. **Create the schema.** Run `sql/01_schema.sql`.
+4. **Load the star schema.** Run `sql/03_load.sql`. Check that `fact_visits` has 101,766 rows.
+5. **Run the analysis.** Run each query in `sql/04_analysis.sql` on its own (select it, then press Cmd/Ctrl + Return).
+6. **Rebuild the dashboard** from the project folder:
+
+   ```
+   pip3 install matplotlib
+   python3 dashboard/make_dashboard.py
+   ```
+
+   This reads `results/*.csv` and writes `dashboard/dashboard_summary.png`.
+
+Steps 2 to 4 must run in order. Each script clears its own tables first, so re-running it is safe.
+
+## Dashboard
+
+`dashboard/make_dashboard.py` draws four panels from the saved results: readmission rate by age (Q1), changed vs unchanged medicine (Q2), days in hospital by discharge destination (Q3), and A1C testing by age (Q4). The image is `dashboard/dashboard_summary.png`.
 
 ## Data
 
-- **Source:** "Diabetes 130-US hospitals for years 1999–2008", UCI Machine Learning Repository.
-  https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008
-- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
-- **One row:** one hospital visit (inpatient encounter) for a patient with diabetes. 101,766 rows, 50 original columns.
-- **Scope:** only encounters that were inpatient, had a diabetes diagnosis, lasted 1–14 days, and had labs and medications. The results describe this group, not all hospital patients.
-- **Sensitive attributes:** age, gender, and race are included. The analysis is aggregated, and no individual is identified.
+- **Source:** [UCI Machine Learning Repository, Diabetes 130-US hospitals for years 1999–2008](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
+- **License:** CC BY 4.0
+- **Unit of analysis:** one inpatient visit. Only encounters with a diabetes diagnosis, a stay of 1–14 days, and labs and medications are included.
+- **Sensitive attributes:** age, gender, and race are present. The analysis reports only aggregated rates.
 
-The raw file is kept unedited in `data/raw/`.
+## Limitations
+
+- All findings are associations. The dataset does not record severity, comorbidities, or the reason for each treatment, so the medicine-change result (Q2) is not adjusted for patient differences.
+- The data covers 1999–2008 and 130 US hospitals. Current practice may differ.
+- Several groups are small, such as Newborn and Trauma Center. Their rates are not reliable.
 
 ## Project structure
 
 ```
-data/raw/             Original dataset and ID mapping file (unedited)
-data/processed/       Mapping tables split into three CSV files
-sql/                  SQL scripts, run in order (see How to run)
-docs/                 Data dictionary, cleaning log, schema notes, results write-ups
-results/              Saved query results (CSV) for each business question
-dashboard/            Dashboard image and the script that builds it
+data/raw/        Original dataset and ID mapping file (unedited)
+data/processed/  Mapping tables, one CSV per lookup
+sql/             Schema, clean, load, and analysis scripts, in run order
+docs/            Data dictionary, cleaning log, schema, results write-ups, final summary
+results/         Saved query outputs (CSV)
+dashboard/       Dashboard script and image
 ```
 
-## How to run
+## Skills
 
-You need **DB Browser for SQLite** (free, https://sqlitebrowser.org) and, for the dashboard only, Python 3 with `matplotlib` (`pip install matplotlib`).
+SQL (SQLite): star-schema design, `JOIN`, `LEFT JOIN`, `GROUP BY`, conditional aggregation, `NULLIF`, data cleaning and mapping. Python: `matplotlib` for the dashboard. Data documentation, reconciliation checks, and Git and GitHub version control.
 
-1. **Import the data into DB Browser.** Create a new database file. Use File → Import → Table from CSV file, and tick **"Column names in first line"** for each file:
-   - `data/raw/diabetic_data.csv` → table `diabetic_data`
-   - `data/processed/map_admission_type.csv` → table `map_admission_type`
-   - `data/processed/map_discharge.csv` → table `map_discharge`
-   - `data/processed/map_source.csv` → table `map_source`
-2. **Build the cleaned table.** Open the Execute SQL tab, paste `sql/02_clean.sql`, and run it. It creates `diabetic_clean` with readable labels.
-3. **Create the star schema.** Paste `sql/01_schema.sql` and run it. This creates empty tables.
-4. **Load the star schema.** Paste `sql/03_load.sql` and run it. This fills the tables. Check that `fact_visits` has 101,766 rows.
-5. **Run the analysis.** Open `sql/04_analysis.sql`. Run each query on its own (select it and press Cmd/Ctrl + Return). Query "a" in each section gives the grid, and query "b" is a total check that should equal 101,766 (for question 1, the 1b check).
-6. **Build the dashboard.** From the project folder, run:
-   ```
-   python3 dashboard/make_dashboard.py
-   ```
-   This reads `results/*.csv` and writes `dashboard/dashboard_summary.png`.
+## License
 
-Steps 2 to 4 must run in this order. Re-running them is safe, because each script drops or clears its tables first.
-
-## Dashboard
-
-![Dashboard summary](dashboard/dashboard_summary.png)
-
-The dashboard shows four charts: readmission rate by age (Q1), changed vs unchanged medicine (Q2), days in hospital by discharge destination (Q3), and A1C testing by age (Q4).
-
-## Method and design
-
-- **Star schema:** one fact table (`fact_visits`, one row per visit) with lookup tables for age, specialty, admission type, admission source, discharge, and patient. The design is described in `docs/schema.md`, with a diagram in `docs/schema.png`.
-- **Cleaning:** missing values coded as `?` are labelled "Unknown" and kept, so no visits are dropped. Code values with no label in the mapping file are kept and labelled "Unknown". Decisions and counts are in `docs/cleaning_log.md`.
-- **Checks:** every analysis query is checked against the total of 101,766 visits, and the readmitted totals are checked against 11,357.
-- **Definitions:** see `docs/data_dictionary.md` for all 50 columns.
-
-## Tech stack
-
-| Area | Tools |
-|---|---|
-| Languages | SQL (SQLite dialect), Python 3 |
-| Database | SQLite, DB Browser for SQLite |
-| Visualization | matplotlib |
-| Version control | Git, GitHub |
-| Documentation | Markdown |
-
-## Skills demonstrated
-
-- **SQL (SQLite):** star schema design, primary and foreign keys, `JOIN`, `LEFT JOIN`, `GROUP BY`, conditional aggregation with `CASE WHEN`, `NULLIF` for safe division, `ROUND`, `TRIM`, and table creation and loading.
-- **Data cleaning:** identifying missing values, deciding how to handle each column, documenting decisions, and checking row counts after each step.
-- **Data modelling:** designing a star schema and documenting its grain.
-- **Analysis and reporting:** framing business questions, computing rates and averages, checking totals, and stating limits.
-- **Data visualization:** building a dashboard with Python and matplotlib from saved results.
-- **Version control:** Git and GitHub. Each step is committed with a clear message.
-- **Documentation:** data dictionary, cleaning log, schema notes, and results write-ups.
-
-## Limitations
-
-- Results are associations. The data does not show cause.
-- Patients whose medicine was changed may differ in severity from those whose medicine was not. This analysis does not adjust for those differences.
-- The dataset covers 1999–2008 and 130 US hospitals. Current practice may differ.
-- Some groups are very small (for example Newborn and Trauma Center), and their rates are not reliable.
-
-## Author
-
-Marzieh. This project was built as a portfolio piece for data analyst and data engineering roles. Questions and feedback are welcome.
+Data: CC BY 4.0 (see Data above).
