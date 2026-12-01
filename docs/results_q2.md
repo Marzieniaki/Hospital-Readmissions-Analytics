@@ -20,7 +20,19 @@ If a medicine change is linked to fewer readmissions, that could point to a usef
 - In Query 2b, the changed and unchanged visits within each group should add up to that group's total visits.
 
 ## Results
-Pending. The tables will be added here after the queries are run.
+
+### Query 2a: overall, changed vs unchanged
+
+| Medicine change | Total visits | Readmitted within 30 days | Readmission rate |
+|---|---|---|---|
+| Changed (`Ch`) | 47,011 | 5,558 | 11.82% |
+| Not changed (`No`) | 54,755 | 5,799 | 10.59% |
+
+- Checks: 47,011 + 54,755 = 101,766 visits, and 5,558 + 5,799 = 11,357 readmissions, both matching the dataset.
+- Changed visits had a readmission rate about 1.2 percentage points higher than unchanged visits.
+- Medicine was changed in about 46% of visits.
+
+Query 2b (by age group and admission type): pending.
 
 ## Limits
 - This is an association, not proof that a medicine change causes a different outcome.
