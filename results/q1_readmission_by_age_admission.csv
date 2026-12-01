@@ -1,0 +1,72 @@
+age_group,admission_type_label,total_visits,readmitted_within_30,readmission_rate_pct
+[0-10),Emergency,105,1,0.95
+[0-10),Urgent,25,0,0.0
+[0-10),Elective,16,1,6.25
+[0-10),Unknown,14,1,7.14
+[0-10),Newborn,1,0,0.0
+[10-20),Emergency,442,25,5.66
+[10-20),Urgent,111,5,4.5
+[10-20),Elective,89,8,8.99
+[10-20),Unknown,37,1,2.7
+[10-20),Not Available,10,0,0.0
+[10-20),Trauma Center,1,0,0.0
+[10-20),Not Mapped,1,1,100.0
+[20-30),Emergency,941,145,15.41
+[20-30),Elective,287,22,7.67
+[20-30),Urgent,286,49,17.13
+[20-30),Unknown,71,7,9.86
+[20-30),Not Available,68,13,19.12
+[20-30),Not Mapped,4,0,0.0
+[30-40),Emergency,2071,251,12.12
+[30-40),Elective,710,61,8.59
+[30-40),Urgent,604,68,11.26
+[30-40),Unknown,210,30,14.29
+[30-40),Not Available,168,13,7.74
+[30-40),Not Mapped,12,1,8.33
+[40-50),Emergency,5259,571,10.86
+[40-50),Urgent,1786,201,11.25
+[40-50),Elective,1623,154,9.49
+[40-50),Unknown,519,51,9.83
+[40-50),Not Available,469,49,10.45
+[40-50),Not Mapped,26,1,3.85
+[40-50),Trauma Center,2,0,0.0
+[40-50),Newborn,1,0,0.0
+[50-60),Emergency,8907,854,9.59
+[50-60),Elective,3488,339,9.72
+[50-60),Urgent,3144,305,9.7
+[50-60),Unknown,926,93,10.04
+[50-60),Not Available,702,66,9.4
+[50-60),Not Mapped,80,11,13.75
+[50-60),Trauma Center,8,0,0.0
+[50-60),Newborn,1,0,0.0
+[60-70),Emergency,11148,1302,11.68
+[60-70),Elective,4977,500,10.05
+[60-70),Urgent,4254,479,11.26
+[60-70),Unknown,1162,114,9.81
+[60-70),Not Available,857,101,11.79
+[60-70),Not Mapped,79,5,6.33
+[60-70),Trauma Center,3,0,0.0
+[60-70),Newborn,3,1,33.33
+[70-80),Emergency,13474,1673,12.42
+[70-80),Elective,5067,539,10.64
+[70-80),Urgent,4639,540,11.64
+[70-80),Unknown,1462,177,12.11
+[70-80),Not Available,1344,135,10.04
+[70-80),Not Mapped,78,5,6.41
+[70-80),Trauma Center,2,0,0.0
+[70-80),Newborn,2,0,0.0
+[80-90),Emergency,9878,1209,12.24
+[80-90),Urgent,3154,352,11.16
+[80-90),Elective,2367,312,13.18
+[80-90),Not Available,980,101,10.31
+[80-90),Unknown,777,103,13.26
+[80-90),Not Mapped,36,1,2.78
+[80-90),Trauma Center,3,0,0.0
+[80-90),Newborn,2,0,0.0
+[90-100),Emergency,1765,190,10.76
+[90-100),Urgent,477,67,14.05
+[90-100),Elective,245,25,10.2
+[90-100),Not Available,187,17,9.09
+[90-100),Unknown,113,9,7.96
+[90-100),Not Mapped,4,2,50.0
+[90-100),Trauma Center,2,0,0.0
