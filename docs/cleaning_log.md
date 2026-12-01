@@ -39,9 +39,9 @@ Decisions:
   - admission_type_id 6 (5,291 visits)
   - discharge_disposition_id 18 (3,691 visits)
   - admission_source_id 17 (6,781 visits)
-- Codes with no match in the mapping file: [to fill in: codes and visit counts from Step 1 check]
+- Codes with no match in the mapping file: none in the final file
 
 Results (to fill in):
-- Rows in `diabetic_clean`: [ ]  (should be 101,766)
+- Rows in `diabetic_clean`: 101,766 (checked)
 - Visits with admission_type_label = 'Unknown': [ ]  (should be 5,291)
 - Visits with race_clean = 'Unknown': [ ]  (should be 2,273)
