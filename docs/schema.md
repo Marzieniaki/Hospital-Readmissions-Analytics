@@ -1,6 +1,28 @@
 # Star schema design
 
-One central fact table holds one row per hospital visit. Four lookup tables (dimensions) hold the descriptions.
+## What this design decides
+
+The design splits the **columns** of the raw data across tables. It does **not** change the number of rows. Every visit is kept, including repeat visits by the same patient.
+
+Each table has one **grain**, which means what one row represents:
+
+| Table | One row represents | Expected rows |
+|---|---|---|
+| fact_visits | one hospital visit | 101,766 |
+| dim_patient | one patient | 71,518 |
+| dim_specialty | one medical specialty | about 73 |
+| dim_admission_type | one admission type code | 8 |
+| dim_admission_source | one admission source code | 25 |
+| dim_discharge | one discharge code | 30 |
+
+A patient with 40 visits has 40 rows in `fact_visits` and one row in `dim_patient`. The two tables connect through `patient_nbr`.
+
+## Which columns go where
+
+- **Patient details** (race, gender) describe the person. They are stored once, in `dim_patient`.
+- **Visit details** (length of stay, tests, medicines, readmission) describe one visit. They are stored in `fact_visits`, one row per visit.
+- **Age** is stored in `fact_visits`, because it is recorded per visit and can change between visits.
+- **Code labels** (admission type, source, discharge) are stored once in their lookup tables. `fact_visits` keeps only the code, and the lookup table gives the label.
 
 ## Fact table: fact_visits (one row per visit)
 - encounter_id (primary key)
@@ -20,8 +42,10 @@ One central fact table holds one row per hospital visit. Four lookup tables (dim
 - dim_specialty: specialty_id (key), specialty_clean
 
 ## Why this design
-- Each visit is stored once, and descriptions are stored once, so labels don't repeat across 101,766 rows.
-- Repeat visits by one patient are easy to link through patient_nbr, which the readmission questions need.
+- Each visit is one row in `fact_visits`, so no visits are lost.
+- Each patient's details are stored once in `dim_patient`, so race and gender are not repeated on every visit.
+- Each code label is stored once in its lookup table, so labels are not repeated across 101,766 rows.
+- Repeat visits by one patient stay linked through `patient_nbr`, which the readmission questions need.
 - Medicine columns (25 to 47) are kept in the fact table for now. They can move to a separate table later if needed.
 
 ## Notes
