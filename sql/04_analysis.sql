@@ -56,3 +56,36 @@ JOIN dim_admission_type t
   ON f.admission_type_id = t.admission_type_id
 GROUP BY f.age_group, t.admission_type_label
 ORDER BY f.age_group, total_visits DESC;
+
+-- Business question 3:
+-- How long do patients stay, and how many labs and medicines do they receive,
+-- by admission type and discharge destination?
+
+-- Query 3a: averages by admission type and discharge destination
+SELECT
+  t.admission_type_label,
+  d.discharge_label,
+  COUNT(*) AS total_visits,
+  ROUND(AVG(f.time_in_hospital), 2) AS avg_days_in_hospital,
+  ROUND(AVG(f.num_lab_procedures), 2) AS avg_lab_procedures,
+  ROUND(AVG(f.num_medications), 2) AS avg_medications
+FROM fact_visits f
+JOIN dim_admission_type t
+  ON f.admission_type_id = t.admission_type_id
+JOIN dim_discharge d
+  ON f.discharge_disposition_id = d.discharge_disposition_id
+GROUP BY t.admission_type_label, d.discharge_label
+ORDER BY total_visits DESC;
+
+-- Query 3b: check that every visit is counted once
+-- Expected result: 101766
+SELECT SUM(total_visits) AS visits_in_groups
+FROM (
+  SELECT COUNT(*) AS total_visits
+  FROM fact_visits f
+  JOIN dim_admission_type t
+    ON f.admission_type_id = t.admission_type_id
+  JOIN dim_discharge d
+    ON f.discharge_disposition_id = d.discharge_disposition_id
+  GROUP BY t.admission_type_label, d.discharge_label
+);
