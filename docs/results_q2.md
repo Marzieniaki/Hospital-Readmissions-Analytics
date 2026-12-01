@@ -32,7 +32,14 @@ If a medicine change is linked to fewer readmissions, that could point to a usef
 - Changed visits had a readmission rate about 1.2 percentage points higher than unchanged visits.
 - Medicine was changed in about 46% of visits.
 
-Query 2b (by age group and admission type): pending.
+Query 2b (by age group and admission type): full table in `results/q2b_change_by_age_admission.csv`.
+
+- Checks: the 71 rows add up to 101,766 visits, 47,011 changed, and 54,755 unchanged, matching Query 2a.
+- Blank cells appear where a group has no visits in one of the two categories (for example, Newborn with no changed visits). The NULLIF in the query prevents a divide-by-zero error here, so these blanks are expected.
+- Among the 24 groups with at least 200 visits, the readmission rate for changed visits is higher than for unchanged visits in 20 of them. It is lower in 4: ages 30-40 Emergency, 50-60 Urgent, 60-70 Emergency, and 70-80 Urgent. The differences in those four are small, under about 1.5 points.
+- The gap is largest in ages 20-30 (for example, Urgent: 24.8% changed vs 11.5% unchanged; Elective: 13.3% vs 3.1%) and in Elective admissions across most ages.
+- Changed visits make up about 40% to 60% of most groups, with lower shares in some groups.
+- Limit: this remains an association. Changed-medicine visits may differ in severity or complexity, and that is not adjusted for here.
 
 ## Limits
 - This is an association, not proof that a medicine change causes a different outcome.
