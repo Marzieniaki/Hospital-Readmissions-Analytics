@@ -16,7 +16,29 @@ The A1C test measures average blood sugar over about three months. For people wi
 - Query 4b should return 101,766, the total number of visits.
 
 ## Results
-Pending. The grid will be added here after the query is run.
+
+Query 4a grid saved as `results/q4a_a1c_tested_by_age_admission.csv` (71 rows).
+Checks: the rows add up to 101,766 visits, and 17,018 were tested.
+
+Overall: 16.72% of visits (17,018 of 101,766) had an A1C test.
+
+By age group (all admission types):
+- Ages 20-30: 27.0%, the highest of the main groups.
+- Ages 30-40: 23.7%.
+- Ages 40-50: 22.7%.
+- Ages 50-60: 19.6%.
+- Ages 60-70: 15.8%.
+- Ages 70-80: 13.6%.
+- Ages 80-90: 13.0%.
+- Ages 90-100: 11.5%, the lowest.
+
+By admission type (all ages):
+- Emergency: 19.2% (10,368 of 53,990).
+- Urgent: 17.3%.
+- Elective: 10.2%.
+
+Testing is highest in younger age groups and lowest in older groups. Elective admissions have the lowest tested rate among the main admission types.
+The rates for ages 0-20 and for very small groups are based on few visits, so treat them with caution.
 
 ## Limits
 - "Tested" means a test was recorded during the visit, not that the result led to a change in treatment.
