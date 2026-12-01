@@ -30,4 +30,18 @@ Reason: Most of the business questions are about what happens over time. For exa
 
 ## Step 3: Code labels
 
-Replaced codes with labels from `IDS_mapping.csv`:
+Source: `IDS_mapping.csv`, split into three tables in `data/processed/` (`map_admission_type.csv`, `map_discharge.csv`, `map_source.csv`).
+
+Method: `LEFT JOIN` on each code column. Original code columns are kept, and label columns are added. The full query is in `sql/02_clean.sql`.
+
+Decisions:
+- Codes that the mapping file labels `NULL` are real codes, not missing values. They are relabeled `Unknown` and kept:
+  - admission_type_id 6 (5,291 visits)
+  - discharge_disposition_id 18 (3,691 visits)
+  - admission_source_id 17 (6,781 visits)
+- Codes with no match in the mapping file: [to fill in: codes and visit counts from Step 1 check]
+
+Results (to fill in):
+- Rows in `diabetic_clean`: [ ]  (should be 101,766)
+- Visits with admission_type_label = 'Unknown': [ ]  (should be 5,291)
+- Visits with race_clean = 'Unknown': [ ]  (should be 2,273)
