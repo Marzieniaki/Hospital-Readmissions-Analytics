@@ -1,0 +1,118 @@
+admission_type_label,discharge_label,total_visits,avg_days_in_hospital,avg_lab_procedures,avg_medications
+Emergency,Discharged to home,31695,3.71,45.84,14.32
+Elective,Discharged to home,11731,3.54,33.65,16.83
+Urgent,Discharged to home,11700,3.9,39.69,13.89
+Emergency,Discharged/transferred to SNF,7813,5.81,50.11,17.41
+Emergency,Discharged/transferred to home with home health service,6572,5.29,48.82,17.66
+Unknown,Discharged to home,2969,3.99,54.18,16.12
+Elective,Discharged/transferred to home with home health service,2746,5.7,37.06,22.51
+Urgent,Discharged/transferred to SNF,2353,6.06,44.14,17.21
+Emergency,Unknown,2142,5.05,47.8,13.48
+Urgent,Discharged/transferred to home with home health service,2059,5.96,41.83,17.75
+Elective,Discharged/transferred to SNF,1891,5.75,37.59,20.62
+Not Available,Discharged to home,1871,2.99,24.0,13.58
+Not Available,Discharged/transferred to SNF,1431,4.98,29.15,18.54
+Emergency,Discharged/transferred to another short term hospital,1189,3.46,46.92,15.46
+Emergency,Expired,1102,4.64,54.45,17.81
+Elective,Unknown,978,5.31,34.15,22.06
+Unknown,Not Mapped,968,4.29,38.5,14.43
+Emergency,Discharged/transferred to another rehab fac including rehab units of a hospital .,960,5.83,46.77,18.99
+Not Available,Discharged/transferred to home with home health service,955,4.12,27.86,16.48
+Elective,Discharged/transferred to another rehab fac including rehab units of a hospital .,614,5.16,34.93,23.48
+Emergency,Discharged/transferred to another type of inpatient care institution,587,5.83,51.71,15.17
+Urgent,Unknown,562,5.85,40.21,16.47
+Unknown,Discharged/transferred to home with home health service,520,6.27,56.34,20.79
+Emergency,Discharged/transferred to ICF,512,5.11,45.54,14.91
+Unknown,Discharged/transferred to SNF,449,6.58,58.09,18.24
+Urgent,Discharged/transferred to another short term hospital,418,4.25,41.65,15.13
+Emergency,Left AMA,417,2.82,46.8,12.75
+Urgent,Discharged/transferred to another rehab fac including rehab units of a hospital .,364,6.56,44.05,18.28
+Emergency,Hospice / home,278,5.8,49.87,16.6
+Emergency,Discharged/transferred to a long term care hospital.,257,6.95,47.09,21.91
+Not Mapped,Discharged to home,257,2.29,41.31,15.69
+Elective,Discharged/transferred to another short term hospital,256,5.34,40.6,17.07
+Urgent,Expired,250,5.18,51.61,19.34
+Urgent,Discharged/transferred to ICF,239,5.85,37.62,14.76
+Emergency,Hospice / medical facility,235,5.21,52.12,15.75
+Urgent,Discharged/transferred to another type of inpatient care institution,235,5.6,44.13,15.66
+Elective,Discharged/transferred to another type of inpatient care institution,218,5.31,39.1,18.53
+Not Available,Discharged/transferred to another short term hospital,139,2.58,25.93,15.35
+Elective,Expired,129,5.5,49.87,22.78
+Unknown,Discharged/transferred to another short term hospital,122,4.69,57.17,14.65
+Not Available,Expired,95,4.61,25.05,18.39
+Urgent,Left AMA,94,2.68,39.64,11.46
+Elective,Discharged/transferred to a long term care hospital.,79,7.77,42.27,28.95
+Emergency,Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital,79,3.84,48.42,13.76
+Unknown,Discharged/transferred to another type of inpatient care institution,73,6.18,59.86,17.97
+Not Available,Discharged/transferred to another type of inpatient care institution,71,4.86,21.17,17.11
+Urgent,Hospice / home,68,6.46,43.25,15.94
+Not Available,Hospice / medical facility,67,5.34,31.45,16.39
+Unknown,Expired,63,5.05,67.17,18.21
+Elective,Discharged/transferred to ICF,51,5.12,34.51,18.45
+Elective,Left AMA,48,3.38,38.17,14.02
+Emergency,Discharged/transferred to home under care of Home IV provider,43,6.67,50.14,17.42
+Not Mapped,Discharged/transferred to home with home health service,43,5.93,54.74,25.37
+Elective,Hospice / home,42,6.05,41.86,17.52
+Urgent,Discharged/transferred to a long term care hospital.,39,7.44,40.26,26.0
+Emergency,Discharged/transferred within this institution to Medicare approved swing bed,38,6.24,45.32,17.08
+Not Available,Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital,38,3.61,49.26,16.53
+Emergency,Discharged/transferred to a nursing facility certified under Medicaid but not certified under Medicare.,37,3.73,43.92,17.08
+Unknown,Left AMA,32,3.28,55.84,11.28
+Urgent,Discharged/transferred to home under care of Home IV provider,32,7.22,41.91,17.5
+Unknown,Discharged/transferred to another rehab fac including rehab units of a hospital .,31,6.81,52.55,21.65
+Not Available,Left AMA,30,2.47,34.93,11.83
+Elective,Hospice / medical facility,29,6.93,43.72,16.86
+Urgent,Hospice / medical facility,26,5.73,43.38,16.69
+Not Available,Discharged/transferred to another rehab fac including rehab units of a hospital .,21,7.1,19.95,20.86
+Elective,Discharged/transferred to home under care of Home IV provider,19,6.74,38.63,18.47
+Not Available,Discharged/transferred to a long term care hospital.,19,6.05,47.26,19.74
+Unknown,Discharged/transferred to a long term care hospital.,18,5.72,57.17,19.11
+Elective,Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital,17,3.82,35.41,14.18
+Urgent,Discharged/transferred within this institution to Medicare approved swing bed,17,5.53,45.29,17.76
+Unknown,Hospice / medical facility,15,6.93,63.2,17.33
+Emergency,Not Mapped,12,4.08,68.0,14.42
+Not Available,Discharged/transferred to ICF,11,7.55,22.09,14.36
+Not Available,Discharged/transferred/referred another institution for outpatient services,11,4.0,16.64,9.91
+Not Available,Discharged/transferred/referred to this institution for outpatient services,11,5.36,16.64,10.91
+Not Mapped,Discharged/transferred to SNF,11,7.36,56.27,23.36
+Emergency,Admitted as an inpatient to this hospital,10,4.5,48.2,17.7
+Elective,Discharged/transferred to a nursing facility certified under Medicaid but not certified under Medicare.,9,4.56,35.0,16.89
+Elective,Discharged/transferred within this institution to Medicare approved swing bed,8,9.0,44.88,19.13
+Unknown,Unknown,8,3.88,54.0,11.5
+Unknown,Discharged/transferred to home under care of Home IV provider,7,7.71,61.71,23.29
+Newborn,Discharged to home,6,3.0,43.67,11.5
+Not Available,Hospice / home,6,6.5,21.0,19.33
+Trauma Center,Discharged/transferred to SNF,6,6.0,57.5,17.33
+Unknown,Neonate discharged to another hospital for neonatal aftercare,6,6.17,54.0,12.67
+Urgent,Not Mapped,6,5.83,59.83,14.17
+Emergency,Discharged/transferred to a federal health care facility.,5,7.8,47.8,16.0
+Not Available,Discharged/transferred to home under care of Home IV provider,5,6.2,23.2,21.4
+Trauma Center,Discharged to home,5,2.8,43.4,11.6
+Unknown,Hospice / home,5,5.6,67.0,12.4
+Urgent,Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital,5,5.6,25.4,12.2
+Newborn,Discharged/transferred to home with home health service,4,3.5,50.0,11.75
+Urgent,Admitted as an inpatient to this hospital,4,5.5,30.75,14.5
+Urgent,"Expired at home. Medicaid only, hospice.",4,1.0,34.5,10.5
+Emergency,"Expired at home. Medicaid only, hospice.",3,2.0,49.0,8.33
+Not Available,Admitted as an inpatient to this hospital,3,4.0,38.0,13.67
+Not Mapped,Discharged/transferred to another short term hospital,3,11.67,84.67,32.67
+Trauma Center,Discharged/transferred to another rehab fac including rehab units of a hospital .,3,9.0,62.67,27.0
+Trauma Center,Discharged/transferred to home with home health service,3,6.0,40.67,16.67
+Trauma Center,Expired,3,1.33,28.33,14.67
+Elective,Admitted as an inpatient to this hospital,2,4.5,52.5,12.5
+Emergency,Discharged/transferred/referred to this institution for outpatient services,2,9.5,25.0,20.0
+Not Mapped,Discharged/transferred to home under care of Home IV provider,2,4.0,60.5,37.5
+Not Mapped,Left AMA,2,1.0,56.0,10.5
+Not Mapped,Not Mapped,2,5.5,70.5,10.0
+Unknown,Admitted as an inpatient to this hospital,2,4.5,42.5,11.0
+Unknown,Discharged/transferred to ICF,2,5.0,29.5,14.0
+Urgent,Discharged/transferred to a nursing facility certified under Medicaid but not certified under Medicare.,2,5.0,25.5,17.0
+Urgent,Still patient or expected to return for outpatient services,2,5.0,43.0,18.0
+Elective,"Expired at home. Medicaid only, hospice.",1,5.0,53.0,27.0
+Elective,Not Mapped,1,3.0,1.0,8.0
+Emergency,"Expired in a medical facility. Medicaid only, hospice.",1,1.0,18.0,14.0
+Emergency,Still patient or expected to return for outpatient services,1,1.0,26.0,6.0
+Not Available,Unknown,1,2.0,40.0,8.0
+Trauma Center,Discharged/transferred to another short term hospital,1,3.0,48.0,19.0
+Unknown,"Expired in a medical facility. Medicaid only, hospice.",1,8.0,53.0,24.0
+Urgent,Discharged/transferred/referred to this institution for outpatient services,1,5.0,10.0,13.0
