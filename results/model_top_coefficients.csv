@@ -1,0 +1,16 @@
+feature,coefficient
+cat__discharge_disposition_id_11,-5.369
+cat__discharge_disposition_id_15,1.843
+cat__discharge_disposition_id_28,1.354
+cat__discharge_disposition_id_22,1.221
+cat__discharge_disposition_id_13,-1.113
+cat__discharge_disposition_id_9,1.102
+cat__discharge_disposition_id_5,0.875
+cat__discharge_disposition_id_14,-0.871
+cat__discharge_disposition_id_8,0.622
+cat__admission_type_id_7,-0.622
+cat__discharge_disposition_id_12,0.607
+cat__discharge_disposition_id_23,-0.547
+cat__admission_source_id_3,0.483
+cat__discharge_disposition_id_2,0.48
+num__number_inpatient,0.362

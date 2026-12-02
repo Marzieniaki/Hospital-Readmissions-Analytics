@@ -58,6 +58,10 @@ Requirements: DB Browser for SQLite (https://sqlitebrowser.org). For the dashboa
 
 Steps 2 to 4 must run in order. Each script clears its own tables first, so re-running it is safe.
 
+## Readmission model
+
+`model/readmission_model.py` fits a logistic regression to predict 30-day readmission, using a patient-level split. On the test set, the ROC AUC is 0.67: the visit characteristics carry some signal but do not predict individual readmissions reliably. See [`docs/results_model.md`](docs/results_model.md).
+
 ## Dashboard
 
 `dashboard/make_dashboard.py` draws four panels from the saved results: readmission rate by age (Q1), changed vs unchanged medicine (Q2), days in hospital by discharge destination (Q3), and A1C testing by age (Q4). The image is `dashboard/dashboard_summary.png`.
@@ -82,7 +86,8 @@ data/raw/        Original dataset and ID mapping file (unedited)
 data/processed/  Mapping tables, one CSV per lookup
 sql/             Schema, clean, load, and analysis scripts, in run order
 docs/            Data dictionary, cleaning log, schema, results write-ups, final summary
-results/         Saved query outputs (CSV)
+results/         Saved query and model outputs (CSV)
+model/           Readmission model script
 dashboard/       Dashboard script and image
 ```
 
