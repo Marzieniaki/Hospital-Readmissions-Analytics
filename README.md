@@ -23,6 +23,7 @@ A SQL star-schema analysis of 30-day hospital readmissions for 101,766 inpatient
 | 2. Medicine change | 11.82% for changed visits vs 10.59% for unchanged. Changed visits are higher in 20 of 24 large groups. |
 | 3. Length of stay | 4.4 days on average. 3.7 days when discharged home, 5.8 days when transferred to a skilled nursing facility. |
 | 4. A1C testing | 16.7% of visits. Highest for ages 20–30 (27.0%), lowest for ages 90–100 (11.5%). |
+| Readmission model | Cross-validated AUC 0.67 with 44 features; 0.665 with the top 5. Prior inpatient visits and discharge destination matter most. |
 
 Each question has a write-up in `docs/`: [Q1](docs/results_q1.md), [Q2](docs/results_q2.md), [Q3](docs/results_q3.md), [Q4](docs/results_q4.md). The saved query outputs are in `results/`.
 
@@ -109,7 +110,7 @@ dashboard/       Dashboard script and image
 
 ## Skills
 
-SQL (SQLite): star-schema design, `JOIN`, `LEFT JOIN`, `GROUP BY`, conditional aggregation, `NULLIF`, data cleaning and mapping. Python: `pandas` and `scikit-learn` for modelling (cross-validation, class weighting, permutation importance), `matplotlib` for the dashboard. Data documentation, reconciliation checks, and Git and GitHub version control.
+SQL (SQLite): star-schema design, `JOIN`, `LEFT JOIN`, `GROUP BY`, conditional aggregation, `NULLIF`, common table expressions, window functions (`RANK`, `SUM() OVER`), data cleaning and mapping. Python: `pandas` and `scikit-learn` for modelling (cross-validation, class weighting, permutation importance), `matplotlib` for the dashboard. Data documentation, reconciliation checks, and Git and GitHub version control.
 
 ## License
 
