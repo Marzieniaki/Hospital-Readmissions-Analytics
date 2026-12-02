@@ -117,3 +117,50 @@ FROM (
     ON f.admission_type_id = t.admission_type_id
   GROUP BY f.age_group, t.admission_type_label
 );
+
+-- Business question 1, extension: window functions
+-- Which age groups have the highest readmission rate within each admission type?
+
+-- Query 5: rank age groups by readmission rate within each admission type (window functions)
+-- Only groups with at least 200 visits are ranked, because rates from very small groups are unreliable.
+-- type_rate_pct is the admission type's overall rate (all its visits), computed with a window SUM.
+WITH group_rates AS (
+  SELECT
+    t.admission_type_label,
+    f.age_group,
+    COUNT(*) AS total_visits,
+    SUM(CASE WHEN f.readmitted = '<30' THEN 1 ELSE 0 END) AS readmitted_within_30
+  FROM fact_visits f
+  JOIN dim_admission_type t
+    ON f.admission_type_id = t.admission_type_id
+  GROUP BY t.admission_type_label, f.age_group
+),
+with_type_rate AS (
+  SELECT
+    admission_type_label,
+    age_group,
+    total_visits,
+    readmitted_within_30,
+    ROUND(100.0 * readmitted_within_30 / total_visits, 2) AS rate_pct,
+    ROUND(100.0 * SUM(readmitted_within_30) OVER (PARTITION BY admission_type_label)
+          / SUM(total_visits) OVER (PARTITION BY admission_type_label), 2) AS type_rate_pct
+  FROM group_rates
+),
+ranked AS (
+  SELECT
+    *,
+    RANK() OVER (PARTITION BY admission_type_label ORDER BY rate_pct DESC) AS rank_in_type
+  FROM with_type_rate
+  WHERE total_visits >= 200
+)
+SELECT
+  admission_type_label,
+  rank_in_type,
+  age_group,
+  total_visits,
+  rate_pct,
+  type_rate_pct,
+  ROUND(rate_pct - type_rate_pct, 2) AS diff_vs_type_pct
+FROM ranked
+WHERE rank_in_type <= 3
+ORDER BY admission_type_label, rank_in_type;
