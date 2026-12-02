@@ -36,7 +36,7 @@ Each analysis query in `sql/04_analysis.sql` is paired with a total check, which
 
 ## Quick start
 
-Requirements: DB Browser for SQLite (https://sqlitebrowser.org). For the dashboard only, Python 3 with `matplotlib`.
+Requirements: DB Browser for SQLite (https://sqlitebrowser.org). For the dashboard and model, Python 3 with `matplotlib`, `pandas`, and `scikit-learn`.
 
 1. **Import the CSV files** in DB Browser (File → Import → Table from CSV file), with **Column names in first line** ticked:
    - `data/raw/diabetic_data.csv` → `diabetic_data`
@@ -55,12 +55,28 @@ Requirements: DB Browser for SQLite (https://sqlitebrowser.org). For the dashboa
    ```
 
    This reads `results/*.csv` and writes `dashboard/dashboard_summary.png`.
+7. **Run the model** (about 5 minutes):
+
+   ```
+   pip3 install pandas scikit-learn
+   python3 model/readmission_model.py
+   ```
 
 Steps 2 to 4 must run in order. Each script clears its own tables first, so re-running it is safe.
 
 ## Readmission model
 
-`model/readmission_model.py` fits a logistic regression to predict 30-day readmission, using a patient-level split. On the test set, the ROC AUC is 0.67: the visit characteristics carry some signal but do not predict individual readmissions reliably. See [`docs/results_model.md`](docs/results_model.md).
+`model/readmission_model.py` predicts whether a visit is followed by a readmission within 30 days. It compares logistic regression, random forest, and gradient boosting with 5-fold cross-validation split by patient, keeps a held-out test set of patients, ranks features with permutation importance, and retrains on the top 3 to 5 features.
+
+| Model | Features | Cross-validated AUC | Test AUC |
+|---|---|---|---|
+| Logistic regression | 44 | 0.665 | 0.659 |
+| Random forest | 44 | 0.670 | 0.665 |
+| Gradient boosting | 44 | 0.671 | 0.666 |
+| Gradient boosting, top 5 features | 5 | 0.665 | 0.658 |
+| Gradient boosting, top 3 features | 3 | 0.660 | 0.654 |
+
+Prior inpatient visits and discharge destination are by far the most important features. Five features perform almost as well as all 44, but the model ranks visits by risk and is not reliable for individual patients. See [`docs/results_model.md`](docs/results_model.md).
 
 ## Dashboard
 
@@ -93,7 +109,7 @@ dashboard/       Dashboard script and image
 
 ## Skills
 
-SQL (SQLite): star-schema design, `JOIN`, `LEFT JOIN`, `GROUP BY`, conditional aggregation, `NULLIF`, data cleaning and mapping. Python: `matplotlib` for the dashboard. Data documentation, reconciliation checks, and Git and GitHub version control.
+SQL (SQLite): star-schema design, `JOIN`, `LEFT JOIN`, `GROUP BY`, conditional aggregation, `NULLIF`, data cleaning and mapping. Python: `pandas` and `scikit-learn` for modelling (cross-validation, class weighting, permutation importance), `matplotlib` for the dashboard. Data documentation, reconciliation checks, and Git and GitHub version control.
 
 ## License
 
