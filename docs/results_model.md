@@ -31,7 +31,7 @@ The full list is in `results/model_top_coefficients.csv`. Discharge destination 
 
 - **Expired (discharge code 11)** has the largest negative coefficient. Patients who died cannot be readmitted, so this reflects how the outcome is defined rather than a clinical finding.
 - **Positive weights (higher readmission odds):** discharge to a Medicare swing bed, a psychiatric hospital, a rehabilitation unit, or another inpatient institution, and the number of prior inpatient visits.
-- **Negative weights (lower readmission odds):** discharge to hospice (home or facility) and to a long-term care hospital. These patients are often not discharged to settings where a readmission is likely to be recorded, and this is a pattern in the data, not evidence of a cause.
+- **Negative weights (lower readmission odds):** discharge to hospice (home or facility) and to a long-term care hospital. The dataset does not show why these groups differ.
 
 ## Interpretation
 - The visit characteristics in this dataset carry some signal about readmission, but not enough for reliable prediction of an individual patient. The model is useful for ranking, not for making decisions about one patient.
