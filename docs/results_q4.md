@@ -40,6 +40,9 @@ By admission type (all ages):
 Testing is highest in younger age groups and lowest in older groups. Elective admissions have the lowest tested rate among the main admission types.
 The rates for ages 0-20 and for very small groups are based on few visits, so treat them with caution.
 
+## Follow-up: comparison with more recent data
+Counted per patient (first visit, excluding death and hospice; Query 6), the testing rate is 18.36%. That matches the published figure for this database (18.4%). A 2015–2019 US study found 38% of inpatients with diabetes had an A1C during the stay or in the 90 days before. Testing appears higher now but is still far from routine. Full comparison: [`results_a1c_recent.md`](results_a1c_recent.md).
+
 ## Limits
 - "Tested" means a test was recorded during the visit, not that the result led to a change in treatment.
 - Small groups can give unreliable rates. Check the visit count for each row.

@@ -1,0 +1,4 @@
+scope,total_visits,a1c_tested_visits,a1c_tested_rate_pct
+All visits,101766,17018,16.72
+First visit per patient,71518,12986,18.16
+"First visit per patient, excluding death or hospice",69973,12845,18.36

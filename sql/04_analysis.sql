@@ -164,3 +164,32 @@ SELECT
 FROM ranked
 WHERE rank_in_type <= 3
 ORDER BY admission_type_label, rank_in_type;
+
+-- Business question 4, extension: comparison with published A1C testing rates
+-- Query 6: A1C testing rate on all visits and on each patient's first visit.
+-- The published analysis of this database (Strack et al., 2014) counted one visit per patient and left out
+-- visits ending in death or hospice, so the third row is the like-for-like comparison with its 18.4%.
+-- First visit = lowest encounter_id for the patient (the dataset has no visit dates). Uses ROW_NUMBER().
+WITH ordered AS (
+  SELECT
+    f.*,
+    ROW_NUMBER() OVER (PARTITION BY f.patient_nbr ORDER BY f.encounter_id) AS visit_order
+  FROM fact_visits f
+),
+scopes AS (
+  SELECT 1 AS sort_order, 'All visits' AS scope, a1c_result FROM ordered
+  UNION ALL
+  SELECT 2, 'First visit per patient', a1c_result FROM ordered WHERE visit_order = 1
+  UNION ALL
+  SELECT 3, 'First visit per patient, excluding death or hospice', a1c_result
+  FROM ordered
+  WHERE visit_order = 1 AND discharge_disposition_id NOT IN (11, 13, 14, 19, 20, 21)
+)
+SELECT
+  scope,
+  COUNT(*) AS total_visits,
+  SUM(CASE WHEN a1c_result <> 'None' THEN 1 ELSE 0 END) AS a1c_tested_visits,
+  ROUND(100.0 * SUM(CASE WHEN a1c_result <> 'None' THEN 1 ELSE 0 END) / COUNT(*), 2) AS a1c_tested_rate_pct
+FROM scopes
+GROUP BY sort_order, scope
+ORDER BY sort_order;
