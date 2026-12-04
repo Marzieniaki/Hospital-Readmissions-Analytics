@@ -1,0 +1,16 @@
+added_to_model_B,odds_ratio
+(none),1.101
+number_inpatient,1.086
+number_emergency,1.091
+number_outpatient,1.099
+time_in_hospital,1.085
+num_lab_procedures,1.094
+num_procedures,1.101
+num_medications,1.057
+number_diagnoses,1.091
+C(diag_1_group),1.096
+C(A1Cresult),1.114
+C(max_glu_serum),1.102
+C(payer),1.109
+C(specialty),1.104
+C(diabetesMed),1.017

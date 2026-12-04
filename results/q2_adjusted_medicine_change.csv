@@ -1,0 +1,7 @@
+model,visits,patients,changed_visits,rate_changed_pct,rate_unchanged_pct,odds_ratio,ci_low,ci_high,p_value,adjusted_rate_changed_pct,adjusted_rate_unchanged_pct
+A. Unadjusted,99343,69990,46122,12.02,10.84,1.124,1.076,1.174,1.5e-07,12.02,10.84
+"A1. Unadjusted, visits on diabetes medicine only",76719,55099,46122,12.02,11.56,1.046,0.996,1.098,0.071,12.02,11.56
+B. Adjusted for demographics and admission,99343,69990,46122,12.02,10.84,1.101,1.053,1.15,1.8e-05,11.9,10.94
+"C. Fully adjusted (demographics, admission, severity, care)",99343,69990,46122,12.02,10.84,1.002,0.955,1.052,0.92,11.4,11.38
+"C1. Fully adjusted, visits on diabetes medicine only",76719,55099,46122,12.02,11.56,1.003,0.956,1.053,0.9,11.85,11.82
+"C2. Fully adjusted, first visit per patient only",69990,69990,31497,9.44,8.6,0.989,0.928,1.053,0.72,8.93,9.02
