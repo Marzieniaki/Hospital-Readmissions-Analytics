@@ -1,5 +1,5 @@
 -- Star schema for hospital readmissions.
--- Creates empty tables. Loading data happens in sql/02_load.sql (Phase 4).
+-- Creates empty tables. Loading data happens in sql/03_load.sql.
 -- Lookup (dimension) tables are created first, because fact_visits points to them.
 
 PRAGMA foreign_keys = ON;
