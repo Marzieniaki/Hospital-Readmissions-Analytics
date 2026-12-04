@@ -93,6 +93,13 @@ def check_sql():
           "fact_visits has 101,766 rows")
     check(con.execute("SELECT COUNT(*) FROM fact_visits WHERE readmitted = '<30'").fetchone()[0]
           == TOTAL_READMITTED, "11,357 visits readmitted within 30 days")
+    check(con.execute("SELECT COUNT(*) FROM diabetic_clean WHERE admission_type_label = 'Unknown'")
+          .fetchone()[0] == 5291, "cleaning: 5,291 visits with admission type 'Unknown'")
+    check(con.execute("SELECT COUNT(*) FROM diabetic_clean WHERE race_clean = 'Unknown'")
+          .fetchone()[0] == 2273, "cleaning: 2,273 visits with race 'Unknown'")
+    check(con.execute("SELECT COUNT(*) FROM diabetic_clean WHERE admission_type_label IS NULL "
+                      "OR discharge_label IS NULL OR admission_source_label IS NULL").fetchone()[0] == 0,
+          "cleaning: every admission, discharge and source code has a label")
 
     saved = {"Query 1a": "q1_readmission_by_age_admission.csv",
              "Query 2b": "q2b_change_by_age_admission.csv",

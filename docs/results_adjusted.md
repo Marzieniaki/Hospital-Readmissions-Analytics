@@ -1,27 +1,33 @@
-# Medicine change and readmission, adjusted for patient differences
+# Q2 follow-up: medicine change and readmission, adjusted for patient differences
+
+## Summary
+Unadjusted, visits with a diabetes medicine change are readmitted more often (odds ratio 1.12). After adjusting for demographics, admission details and severity, **the association disappears: OR 1.00, 95% CI 0.96–1.05.** The raw gap comes mainly from the comparison group, which includes patients on no diabetes medicine. A medicine change on its own is not a useful readmission risk flag.
 
 ## Question
-Q2 found that visits with a diabetes medicine change were readmitted within 30 days more often than visits without one (11.82% vs 10.59%). Is that because of the change itself, or because the patients whose medicines were changed were different in other ways?
-
-## Why it matters
-If the gap is real, medicine changes could flag patients who need closer follow-up after discharge. If it is explained by who the patients are, then targeting follow-up on medicine changes alone would add little.
+Q2 found a 1.2-point higher readmission rate for visits with a medicine change (11.82% vs 10.59%). Is that an effect of the change, or a difference between the patients who receive one and those who do not?
 
 ## Method
-- Script: `model/medicine_change_adjusted.py`. Outputs: `results/q2_adjusted_medicine_change.csv`, `results/q2_adjusted_by_age.csv`, `results/q2_adjusted_drivers.csv`.
-- **Reconciliation first:** on all 101,766 visits the script reproduces Query 2a exactly (47,011 changed with 5,558 readmitted; 54,755 unchanged with 5,799 readmitted) before fitting anything.
-- **Visits used:** 99,343 from 69,990 patients. Visits ending in death or hospice (2,423) were removed, because those patients cannot be readmitted. This matches the readmission model.
-- **Method:** logistic regression of 30-day readmission (`readmitted = '<30'`) on medicine change (`change = 'Ch'`). The result is an **odds ratio (OR)**: 1.0 means no difference, above 1.0 means changed visits are more likely to be readmitted. Standard errors are clustered by patient, because 46% of visits come from patients with more than one visit.
-- **Models:**
-  - **A. Unadjusted:** medicine change only.
-  - **B. Demographics and admission:** A plus age group, gender, race, admission type, admission source, discharge destination.
-  - **C. Fully adjusted:** B plus severity and care measures: prior inpatient, emergency and outpatient visits; days in hospital; lab procedures; procedures; number of medicines; number of diagnoses; primary diagnosis group; A1C result; glucose result; payer; medical specialty; and whether the patient was on any diabetes medicine.
-  - **Checks:** A on visits on diabetes medicine only (A1); C on visits on diabetes medicine only (C1); C on each patient's first visit only (C2, so every patient counts once).
-- **Adjusted rates** are the average predicted readmission rate if every visit had a change, and if no visit had one, with everything else left as it was.
-- Rare categories (fewer than 200 visits; fewer than 1,000 for specialty) were grouped as "Other", and ages under 20 were combined, so every term has enough visits to estimate.
+- **Script:** `model/medicine_change_adjusted.py`. Outputs: `results/q2_adjusted_medicine_change.csv`, `results/q2_adjusted_by_age.csv` and `results/q2_adjusted_drivers.csv`.
+- **Reconciliation:** before modelling, the script reproduces the Query 2a counts on all 101,766 visits, and stops if they do not match.
+- **Population:** 99,343 visits from 69,990 patients. The 2,423 visits that ended in death or hospice are excluded, because readmission is not possible for them. This matches the prediction model.
+- **Model:** logistic regression of 30-day readmission on medicine change, reported as an odds ratio (OR). Standard errors are clustered by patient, because 46% of visits belong to patients with more than one visit.
+- **Adjustment sets:**
+  - **A. Unadjusted.**
+  - **B. Demographics and admission:** age group, gender, race, admission type, admission source, discharge destination.
+  - **C. Fully adjusted:** B plus severity and care measures:
+    - prior inpatient, emergency and outpatient visits
+    - length of stay, lab procedures, procedures, number of medicines, number of diagnoses
+    - primary diagnosis group, A1C and glucose results
+    - payer, medical specialty, and diabetes medicine use
+- **Sensitivity analyses:**
+  - **C1:** model C restricted to patients on diabetes medicine.
+  - **C2:** model C on each patient's first visit only, so the observations are independent.
+- **Adjusted rates:** the average predicted rate with every visit set to "changed", and then to "not changed", holding all other variables at their observed values.
+- **Sparse categories:** categories with fewer than 200 visits (fewer than 1,000 for specialty) are grouped as "Other", and ages under 20 are combined, so every estimate is stable.
 
 ## Results
 
-| Model | Visits | Odds ratio (95% CI) | p-value | Adjusted rate, changed | Adjusted rate, unchanged |
+| Model | Visits | OR (95% CI) | p | Adjusted rate, changed | Adjusted rate, not changed |
 |---|---|---|---|---|---|
 | A. Unadjusted | 99,343 | **1.12** (1.08–1.17) | <0.001 | 12.02% | 10.84% |
 | A1. Unadjusted, on diabetes medicine only | 76,719 | 1.05 (1.00–1.10) | 0.07 | 12.02% | 11.56% |
@@ -30,26 +36,27 @@ If the gap is real, medicine changes could flag patients who need closer follow-
 | C1. Fully adjusted, on diabetes medicine only | 76,719 | 1.00 (0.96–1.05) | 0.90 | 11.85% | 11.82% |
 | C2. Fully adjusted, first visit per patient | 69,990 | 0.99 (0.93–1.05) | 0.72 | 8.93% | 9.02% |
 
-**The gap disappears after adjustment.** The unadjusted 1.2-point gap (12.0% vs 10.8%) shrinks to 0.02 points (11.40% vs 11.38%) once patient differences are accounted for. The odds ratio goes from 1.12 to 1.00, and the confidence interval (0.96–1.05) is narrow, so the data rule out anything more than a very small effect in either direction. The two checks (C1, C2) give the same answer.
+The 1.2-point raw gap shrinks to 0.02 points after full adjustment. The confidence interval is narrow, so anything beyond a very small effect in either direction can be ruled out. Both sensitivity analyses agree.
 
-### What explains the original gap
-Each measure was added to model B on its own (`results/q2_adjusted_drivers.csv`):
+### What explains the raw gap
+Each severity or care measure was added to model B on its own (`results/q2_adjusted_drivers.csv`):
 
-| Added to model B | Odds ratio for change |
+| Added to model B | OR for medicine change |
 |---|---|
-| Nothing (model B) | 1.101 |
-| On any diabetes medicine (`diabetesMed`) | **1.017** |
+| None (model B) | 1.101 |
+| Diabetes medicine use | **1.017** |
 | Number of medicines | 1.057 |
-| Days in hospital | 1.085 |
+| Length of stay | 1.085 |
 | Prior inpatient visits | 1.086 |
-| Each other measure | 1.09–1.11 |
+| Each remaining measure | 1.09–1.11 |
 
-The main reason is the comparison group. A medicine can only be changed for patients who are on diabetes medicine, but the "not changed" group also includes 22,624 visits by patients who were on no diabetes medicine at all. Those patients are readmitted less often. Comparing only patients on diabetes medicine (A1) already shrinks the gap to 0.5 points. Patients whose medicines were changed also had more medicines overall (18.1 vs 14.1 on average) and slightly longer stays (4.7 vs 4.1 days), which explains most of the rest.
+- **Main driver: the comparison group.** A medicine change can only happen to a patient on diabetes medicine. The "not changed" group, however, also includes 22,624 visits by patients on no diabetes medicine, and they are readmitted less often. Restricting to patients on medicine (A1) alone cuts the raw gap to 0.5 points.
+- **Remaining difference: case complexity.** Changed-medicine visits involve more medicines (18.1 vs 14.1 on average) and longer stays (4.7 vs 4.1 days).
 
-### Does it differ by age?
-Q2 found the largest gap in ages 20–30. A change × age interaction was added to model C (`results/q2_adjusted_by_age.csv`):
+### Variation by age
+Q2 showed the widest raw gap at ages 20–30. A change × age interaction was added to model C (`results/q2_adjusted_by_age.csv`):
 
-| Age group | Visits | Raw rate, changed | Raw rate, unchanged | Adjusted OR (95% CI) |
+| Age group | Visits | Raw rate, changed | Raw rate, not changed | Adjusted OR (95% CI) |
 |---|---|---|---|---|
 | 0–20 | 850 | 5.4% | 4.8% | 0.98 (0.53–1.80) |
 | **20–30** | 1,649 | 18.5% | 9.9% | **1.48 (1.05–2.08)** |
@@ -61,13 +68,13 @@ Q2 found the largest gap in ages 20–30. A change × age interaction was added 
 | 80–90 | 16,434 | 14.0% | 11.5% | 1.11 (1.00–1.22) |
 | **90–100** | 2,589 | 14.6% | 10.2% | **1.33 (1.04–1.71)** |
 
-The effect does vary by age (interaction test p = 0.010). For ages 20–30 and 90–100, changed visits still have higher odds of readmission after adjustment. Both groups are small and their confidence intervals are wide. With nine age groups tested, a strict correction for multiple comparisons (Bonferroni, p < 0.0056) would not count either as significant. Treat them as leads to check in other data, not as findings.
+The association varies by age (joint interaction test p = 0.010). Ages 20–30 and 90–100 keep higher adjusted odds. However, both groups are small, their intervals are wide, and neither survives a Bonferroni correction for nine comparisons (p < 0.0056). They are hypotheses to test in independent data, not findings.
 
 ## Conclusion
-The overall link between a medicine change and readmission found in Q2 does not hold once patient differences are taken into account. It comes mainly from comparing patients on diabetes medicine with patients on none, and from changed-medicine patients being more complex. A medicine change on its own is not a useful flag for readmission risk. The only possible exceptions are the youngest (20–30) and oldest (90–100) adults, and those need confirming.
+Once patient differences are accounted for, medicine change has no independent association with 30-day readmission. Follow-up resources are better targeted using prior admissions and discharge destination (see the [prediction model](results_model.md)). The youngest and oldest adults are possible exceptions that need confirming.
 
-## Limits
-- The adjustment uses only what the dataset records. Severity, doses, the reason for the change, and follow-up after discharge are not recorded, so some confounding can remain.
-- This is still an observational comparison, not a trial. A result of "no difference" after adjustment means the data show no independent link. It does not prove a change has no effect for any patient.
-- "First visit per patient" uses the lowest `encounter_id` as the first visit. The dataset does not give visit dates.
-- The data cover 1999–2008.
+## Limitations
+- Adjustment covers recorded variables only. Severity, doses, the reason for the change and post-discharge follow-up are not recorded, so residual confounding is possible.
+- This is an observational analysis, not a trial. "No independent association" does not mean a change could have no effect for any individual patient.
+- The first visit is taken as the lowest `encounter_id`, because the data has no visit dates.
+- The data covers 1999–2008.

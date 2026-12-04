@@ -1,49 +1,45 @@
-# Business Question 4: A1C testing
+# Q4. A1C testing during the hospital stay
 
 ## Question
-Are patients getting their A1C test, and does testing vary by age group or admission type?
+What share of inpatient visits includes an A1C test, and does testing vary by age group or admission type?
 
 ## Why it matters
-The A1C test measures average blood sugar over about three months. For people with diabetes it is a standard check of how well blood sugar is controlled. If many patients leave hospital without it, follow-up care may be missing a basic check.
+The A1C test measures average blood glucose over roughly three months. Clinical guidelines recommend it for every hospitalised patient with diabetes who has no recent result, because it guides treatment during the stay and at discharge. A low testing rate points to a gap in standard care.
 
 ## Method
-- Query: `sql/04_analysis.sql`, Query 4a (rates) and Query 4b (total check).
-- Table: `fact_visits`, joined to `dim_admission_type` for the readable admission label.
-- A visit counts as tested when `a1c_result` is not `'None'`. In the dataset, `'None'` means the test was not done. Any other value (`'>7'`, `'>8'`, or `'Norm'`) means it was done.
-- Tested rate = tested visits / all visits in the group x 100.
-
-## Checks to run
-- Query 4b should return 101,766, the total number of visits.
+- **Queries:** `sql/04_analysis.sql`, Query 4a (rates), Query 4b (reconciliation), and Query 6 (per-patient rate, for comparison with published figures).
+- **Definition:** a visit counts as tested when `a1c_result <> 'None'`. In the source data, `None` means no test was taken; `>7`, `>8` and `Norm` are results.
+- **Output:** `results/q4a_a1c_tested_by_age_admission.csv` (71 groups) and `results/q6_a1c_first_visit.csv`.
+- **Validation:** the groups sum to 101,766 visits and 17,018 tested visits.
 
 ## Results
 
-Query 4a grid saved as `results/q4a_a1c_tested_by_age_admission.csv` (71 rows).
-Checks: the rows add up to 101,766 visits, and 17,018 were tested.
+**Overall:** 16.72% of visits (17,018 of 101,766) included an A1C test.
 
-Overall: 16.72% of visits (17,018 of 101,766) had an A1C test.
+**By age group:**
 
-By age group (all admission types):
-- Ages 20-30: 27.0%, the highest of the main groups.
-- Ages 30-40: 23.7%.
-- Ages 40-50: 22.7%.
-- Ages 50-60: 19.6%.
-- Ages 60-70: 15.8%.
-- Ages 70-80: 13.6%.
-- Ages 80-90: 13.0%.
-- Ages 90-100: 11.5%, the lowest.
+| Age group | Tested |
+|---|---|
+| 20–30 | **27.0%** |
+| 30–40 | 23.7% |
+| 40–50 | 22.7% |
+| 50–60 | 19.6% |
+| 60–70 | 15.8% |
+| 70–80 | 13.6% |
+| 80–90 | 13.0% |
+| 90–100 | **11.5%** |
 
-By admission type (all ages):
-- Emergency: 19.2% (10,368 of 53,990).
-- Urgent: 17.3%.
-- Elective: 10.2%.
+**By admission type:** emergency 19.2% (10,368 of 53,990), urgent 17.3% and elective 10.2%.
 
-Testing is highest in younger age groups and lowest in older groups. Elective admissions have the lowest tested rate among the main admission types.
-The rates for ages 0-20 and for very small groups are based on few visits, so treat them with caution.
+## Interpretation
+- Testing falls steadily with age, so the oldest patients, who are also among the most often readmitted, are the least likely to be tested.
+- Elective admissions have the lowest testing rate. Patients admitted for planned procedures are less likely to have their diabetes control checked.
+- More than four in five visits had no A1C test. That is well short of the guideline.
 
-## Follow-up: comparison with more recent data
-Counted per patient (first visit, excluding death and hospice; Query 6), the testing rate is 18.36%. That matches the published figure for this database (18.4%). A 2015–2019 US study found 38% of inpatients with diabetes had an A1C during the stay or in the 90 days before. Testing appears higher now but is still far from routine. Full comparison: [`results_a1c_recent.md`](results_a1c_recent.md).
+## Follow-up: comparison with published and more recent data
+Query 6 calculates the rate per patient: first visit only, excluding death and hospice. That is how the original published study of this dataset defined it. The result is 18.36%, which matches the published 18.4% and confirms the testing definition used here. A 2015–2019 study of five US hospitals found 38% of inpatients with diabetes had an A1C, but under a wider definition. Testing appears to have risen but is still far from routine. Full comparison: [results_a1c_recent.md](results_a1c_recent.md).
 
-## Limits
-- "Tested" means a test was recorded during the visit, not that the result led to a change in treatment.
-- Small groups can give unreliable rates. Check the visit count for each row.
-- These are associations. The data does not show why testing differs across groups.
+## Caveats
+- "Tested" means a result was recorded during the visit. Tests taken shortly before admission are not captured, so the true share of patients with a recent A1C is higher.
+- Rates for the under-20 age groups and small admission types rest on few visits.
+- These are descriptive associations, and the data does not record why testing differs.

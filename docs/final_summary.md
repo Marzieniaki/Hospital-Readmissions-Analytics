@@ -1,46 +1,46 @@
-# Final summary: 30-day readmissions and care in diabetic hospital visits
+# Executive summary: 30-day readmissions in diabetic inpatient care
 
-## Goal
-Answer four questions about 30-day hospital readmissions for diabetic patients, using a clean star schema in SQLite and a summary dashboard.
+## Objective
+Identify which patients are most often readmitted within 30 days, whether common care factors (medicine changes, A1C testing, length of stay) are linked to readmission, and how well readmission can be predicted from routinely recorded data.
 
 ## Data
-UCI "Diabetes 130-US hospitals for years 1999–2008" (CC BY 4.0). 101,766 visits, 50 columns. Each row is one inpatient visit.
+- 101,766 inpatient visits by 71,518 patients with diabetes, at 130 US hospitals, 1999–2008.
+- Source: UCI Machine Learning Repository, licensed under CC BY 4.0.
+- Outcome: readmission within 30 days of discharge, recorded for 11,357 visits (11.16%).
 
-## What I did
-1. **Explored and documented the data:** wrote a data dictionary for all 50 columns and identified the mapping file's code values.
-2. **Cleaned the data:** labelled missing values as "Unknown" and kept all visits. Mapped admission, discharge, and source codes to readable labels. Logged each decision.
-3. **Built a star schema:** one visit fact table linked to lookup tables. Checked the load against row totals.
-4. **Answered four business questions in SQL:** each query was checked against the 101,766 total. Results were saved as CSV files.
-5. **Built a dashboard:** a Python script that generates a four-panel summary image from the results.
-6. **Extended the SQL:** added a window-function query that ranks age groups within each admission type.
-7. **Built a prediction model:** compared logistic regression, random forest, and gradient boosting with patient-grouped cross-validation and a held-out test set, ranked features by permutation importance, and retrained on the top 3 to 5 features.
-8. **Adjusted the medicine-change result:** fitted logistic regressions with patient-clustered standard errors to test whether the Q2 gap holds after accounting for patient differences, with sensitivity checks and an age interaction.
-9. **Built an interactive dashboard:** a browser page with filters for age group, admission type, discharge destination and gender, plus a data file ready for Power BI or Tableau.
-10. **Compared A1C testing with more recent data:** reproduced the published testing rate for this database with a new SQL query (Query 6) and compared it with a 2015–2019 US study.
-11. **Added automated tests:** a script that rebuilds the database from the raw files, re-runs every query and checks every saved result (22 checks, all passing).
+## Approach
+1. Profiled and documented all 50 source columns.
+2. Cleaned the data. Missing values were labelled, not dropped, and codes were mapped to readable labels.
+3. Modelled the data as a SQLite star schema.
+4. Answered four business questions in SQL, each reconciled to the dataset totals.
+5. Tested the main association with adjusted logistic regression.
+6. Built and validated a readmission prediction model.
+7. Compared the A1C testing rate with published and more recent data.
+8. Delivered an interactive dashboard and automated checks of every result.
 
 ## Findings
 
-- **Readmissions (Q1):** 11.16% of visits were followed by readmission within 30 days. Ages 20–30 had the highest rate at 14.2%. Emergency and Urgent admissions were higher than Elective in most groups.
-- **Medicine change (Q2):** visits with a medicine change had a readmission rate of 11.82%, compared with 10.59% for unchanged visits. The gap was largest for ages 20–30. This is an association, not evidence that the change caused the difference.
-- **Medicine change, adjusted:** the gap disappears after adjusting for patient differences. The odds ratio falls from 1.12 to 1.00 (95% CI 0.96–1.05), and the adjusted rates are 11.40% vs 11.38%. It came mainly from the "not changed" group including patients on no diabetes medicine, who are readmitted less often. Ages 20–30 and 90–100 may be exceptions, but both groups are small and need confirming.
-- **Length of stay and care (Q3):** the average stay was 4.4 days. Patients discharged home stayed 3.7 days, and those transferred to a skilled nursing facility stayed 5.8 days. Patients sent home with home health received more medicines on average.
-- **A1C testing (Q4):** 16.7% of visits included an A1C test. Testing was highest for ages 20–30 (27.0%) and lowest for ages 90–100 (11.5%).
-- **A1C testing vs recent data:** counted per patient, the rate is 18.4%, matching the published figure for this database. A 2015–2019 study of five US hospitals found 38% with an A1C during the stay or in the 90 days before. Testing appears to have risen, but it is still far below the recommendation to test every inpatient with diabetes who lacks a recent result.
+| Area | Finding |
+|---|---|
+| Readmission rate | 11.16% overall. Highest at ages 20–30 (14.2%); lowest among adults at ages 50–60 (9.7%). Emergency (11.5%) and urgent (11.2%) admissions are above elective (10.4%). |
+| Medicine change | Unadjusted: 11.82% readmitted with a change vs 10.59% without. Fully adjusted: **no difference** (OR 1.00, 95% CI 0.96–1.05). Two sensitivity analyses agree. |
+| Why the raw gap appeared | The "no change" group includes 22,624 visits by patients on no diabetes medicine, who are readmitted less often. Changed-medicine patients were also more complex: 18.1 vs 14.1 medicines, and 4.7 vs 4.1 days in hospital. |
+| Length of stay | 4.4 days on average. 3.7 days when discharged home; 5.8 days when transferred to a skilled nursing facility. Among the largest discharge groups, patients sent home with home health services received the most medicines (18.8 on average). |
+| A1C testing | 16.7% of visits (18.4% per patient, matching the published figure). Falls with age, from 27.0% at ages 20–30 to 11.5% at ages 90–100. A 2015–2019 US study reports 38% under a wider definition: testing has risen but is still far from routine. |
+| Prediction | Gradient boosting reaches a cross-validated ROC AUC of 0.671 (0.666 on held-out patients). It catches about 57% of readmissions at 18% precision. Prior inpatient admissions and discharge destination dominate; five features come within 0.006 cross-validated AUC of the full 44-feature model. |
 
-- **Prediction (model):** cross-validated AUC of 0.67 with 44 features. Five features (prior inpatient visits, discharge destination, primary diagnosis group, payer, prior emergency visits) reach 0.665. The model ranks risk but is not reliable for individual patients.
+## Implications
+- **Use history, not single care events, to target follow-up.** Prior inpatient admissions and discharge destination identify higher-risk patients better than any in-hospital event.
+- **Do not use a medicine change alone as a risk flag.** Its raw link to readmission is explained by who receives the change. Ages 20–30 and 90–100 are possible exceptions and should be confirmed in other data.
+- **A1C testing is an opportunity.** Most inpatients with diabetes were not tested, especially older patients. Raising testing towards the guideline is a low-cost, measurable improvement.
+- **A simple risk model is viable.** A five-feature model performs almost as well as the full model. It is suited to ranking patients for follow-up, not to predicting individual outcomes.
 
-## Limits
-- All findings are associations. The adjusted analysis accounts only for what the data record, not for unrecorded severity, comorbidities, or treatment reasons.
-- The dataset has no visit dates, so the A1C trend relies on a published study with a wider definition.
-- The data covers 1999–2008, so current practice may differ.
-- Several groups are small, and their rates are not reliable.
+## Limitations
+- The data is observational. Adjustment covers recorded variables only, not severity, doses, treatment reasons or post-discharge care.
+- The data covers 1999–2008 and has no visit dates. The A1C trend relies on a published study with a wider definition.
+- Rates for small groups (fewer than about 100 visits) are not reliable.
 
-## What I would do next
-The three earlier next steps are done: the adjusted medicine-change analysis, the interactive dashboard, and the comparison with recent A1C data. Remaining ideas:
-- Check the possible age-group exceptions (ages 20–30 and 90–100) in another dataset.
-- Get credentialed access to MIMIC-IV (2008–2019) to measure the A1C testing trend year by year with the same queries.
-- Build the dashboard in Power BI or Tableau from `results/dashboard_data.csv`, for a team that uses those tools.
-
-## Skills used
-SQL (SQLite) including CTEs and window functions, star schema design, data cleaning, aggregation and checks, Python (pandas, scikit-learn, statsmodels, matplotlib), cross-validation, feature importance, adjusted logistic regression with clustered standard errors, interactive dashboards (JavaScript, Plotly), automated testing, comparison with published research, Git and GitHub, technical documentation.
+## Next steps
+- Confirm the age-specific medicine-change effects (ages 20–30 and 90–100) in an independent dataset.
+- Measure the A1C testing trend year by year in a dated dataset such as MIMIC-IV (2008–2019, credentialed access).
+- Add post-discharge and social factors, if available, to lift prediction above the current ceiling of about 0.67 AUC.
