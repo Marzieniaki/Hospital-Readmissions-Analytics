@@ -8,3 +8,5 @@ data/** linguist-vendored=true
 # Written documentation should not count toward language stats
 docs/*.md linguist-documentation=true
 README.md linguist-documentation=true
+# The interactive dashboard page is generated, with the data embedded
+dashboard/interactive_dashboard.html linguist-generated=true
