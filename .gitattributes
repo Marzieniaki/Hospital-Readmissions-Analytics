@@ -1,5 +1,7 @@
 # Count SQL as a language in GitHub's language bar
 *.sql linguist-language=SQL
+# SQL is classified as a data language, so it must be marked detectable to appear in the bar
+*.sql linguist-detectable=true
 # Results and data are generated output, not source code
 results/*.csv linguist-generated=true
 data/** linguist-vendored=true
